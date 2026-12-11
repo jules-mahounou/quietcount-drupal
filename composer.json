@@ -1,0 +1,18 @@
+{
+    "name": "drupal/quietcount",
+    "description": "Cookieless, privacy-friendly page view statistics for Drupal: views and unique visitors per page, no personal data stored.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "keywords": ["Drupal", "analytics", "statistics", "page views", "privacy", "gdpr", "cookieless"],
+    "homepage": "https://www.drupal.org/project/quietcount",
+    "authors": [
+        {
+            "name": "Jules TODJINOU",
+            "homepage": "https://github.com/jules-mahounou"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "jules-mahounou/quietcount": "^0.1"
+    }
+}

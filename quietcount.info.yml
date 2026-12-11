@@ -1,0 +1,5 @@
+name: Quietcount
+type: module
+description: 'Cookieless page view statistics: views and unique visitors per page, without storing personal data.'
+package: Statistics
+core_version_requirement: ^11.1 || ^12

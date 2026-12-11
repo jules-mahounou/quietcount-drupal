@@ -1,0 +1,19 @@
+quietcount.hit:
+  path: '/quietcount/hit'
+  methods: [POST]
+  defaults:
+    _controller: '\Drupal\quietcount\Controller\HitController::record'
+  requirements:
+    # Anyone may send a hit: the signature of the page key is checked by the
+    # controller.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+quietcount.report:
+  path: '/admin/reports/quietcount'
+  defaults:
+    _controller: '\Drupal\quietcount\Controller\ReportController::report'
+    _title: 'Page views'
+  requirements:
+    _permission: 'view quietcount statistics'

@@ -1,0 +1,25 @@
+services:
+  _defaults:
+    autowire: true
+
+  quietcount.storage:
+    class: Drupal\quietcount\DrupalStorage
+  Drupal\quietcount\DrupalStorage: '@quietcount.storage'
+
+  quietcount.counter:
+    class: Quietcount\Counter
+    arguments: ['@quietcount.storage']
+  Quietcount\Counter: '@quietcount.counter'
+
+  quietcount.key_signer:
+    class: Quietcount\KeySigner
+    factory: ['Drupal\quietcount\KeySignerFactory', 'create']
+  Quietcount\KeySigner: '@quietcount.key_signer'
+
+  quietcount.page_key_resolver:
+    class: Drupal\quietcount\PageKeyResolver
+  Drupal\quietcount\PageKeyResolver: '@quietcount.page_key_resolver'
+
+  quietcount.clock:
+    class: Drupal\quietcount\SiteClock
+  Drupal\quietcount\SiteClock: '@quietcount.clock'

@@ -1,0 +1,95 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the Quietcount module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function quietcount_schema(): array {
+  $schema['quietcount_daily'] = [
+    'description' => 'Views and unique visitors per page and per day. Contains no personal data.',
+    'fields' => [
+      'page_key' => [
+        'description' => 'The page: "node:12" for an entity, or its path.',
+        // Not varchar_ascii: paths may contain any UTF-8 character. Binary,
+        // so keys are compared exactly, case included.
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'binary' => TRUE,
+      ],
+      'day' => [
+        'description' => 'The day, as Y-m-d in the site timezone.',
+        'type' => 'varchar_ascii',
+        'length' => 10,
+        'not null' => TRUE,
+      ],
+      'views' => [
+        'description' => 'Number of views.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'visitors' => [
+        'description' => 'Number of unique visitors of the day.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['page_key', 'day'],
+    'indexes' => [
+      'day' => ['day'],
+    ],
+  ];
+
+  $schema['quietcount_seen'] = [
+    'description' => 'Anonymous fingerprints of the visitors of the current day, purged by cron.',
+    'fields' => [
+      'fingerprint' => [
+        'description' => 'Hash of the salt of the day, IP address, user agent and page.',
+        'type' => 'varchar_ascii',
+        'length' => 32,
+        'not null' => TRUE,
+      ],
+      'day' => [
+        'description' => 'The day, as Y-m-d in the site timezone.',
+        'type' => 'varchar_ascii',
+        'length' => 10,
+        'not null' => TRUE,
+      ],
+    ],
+    'primary key' => ['fingerprint'],
+    'indexes' => [
+      'day' => ['day'],
+    ],
+  ];
+
+  $schema['quietcount_salt'] = [
+    'description' => 'The random salt of each day, purged by cron.',
+    'fields' => [
+      'day' => [
+        'description' => 'The day, as Y-m-d in the site timezone.',
+        'type' => 'varchar_ascii',
+        'length' => 10,
+        'not null' => TRUE,
+      ],
+      'salt' => [
+        'description' => 'Random value, 64 hexadecimal characters.',
+        'type' => 'varchar_ascii',
+        'length' => 64,
+        'not null' => TRUE,
+      ],
+    ],
+    'primary key' => ['day'],
+  ];
+
+  return $schema;
+}

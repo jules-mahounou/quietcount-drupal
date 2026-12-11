@@ -1,0 +1,7 @@
+view quietcount statistics:
+  title: 'View page view statistics'
+  description: 'See the most viewed pages in Reports.'
+
+skip quietcount counting:
+  title: 'Not counted in page views'
+  description: 'Visits of users with this permission are not counted. Useful for editors and administrators, whose visits would distort the statistics.'

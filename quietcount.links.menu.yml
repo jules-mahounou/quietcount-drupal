@@ -1,0 +1,5 @@
+quietcount.report:
+  title: 'Page views'
+  description: 'The most viewed pages and their unique visitors.'
+  route_name: quietcount.report
+  parent: system.admin_reports

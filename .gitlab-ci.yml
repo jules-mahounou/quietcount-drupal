@@ -1,0 +1,19 @@
+################
+# Drupal.org GitLab CI: runs the tests on the supported Drupal versions and
+# checks the coding standards (phpcs, phpstan, eslint, cspell).
+#
+# Documentation: https://project.pages.drupalcode.org/gitlab_templates/
+################
+include:
+  - project: $_GITLAB_TEMPLATES_REPO
+    ref: $_GITLAB_TEMPLATES_REF
+    file:
+      - '/includes/include.drupalci.main.yml'
+      - '/includes/include.drupalci.variables.yml'
+      - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  # Also test with the previous major version of Drupal (11) and the next
+  # minor one, so a break is seen before users meet it.
+  OPT_IN_TEST_PREVIOUS_MAJOR: '1'
+  OPT_IN_TEST_NEXT_MINOR: '1'

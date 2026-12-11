@@ -1,0 +1,5 @@
+beacon:
+  js:
+    js/quietcount.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
